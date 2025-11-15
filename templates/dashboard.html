@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>EMPLEO BOOT</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+            min-height:100vh; padding:20px;
+        }
+        .container { 
+            max-width:1400px; margin:0 auto; background:white; 
+            border-radius:20px; padding:40px; 
+            box-shadow:0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 { 
+            color:#667eea; margin-bottom:10px; font-size:2.8em;
+            display:flex; align-items:center; gap:15px;
+        }
+        .subtitle { color:#666; font-size:0.95em; margin-bottom:30px; }
+        .stats { 
+            display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); 
+            gap:25px; margin-bottom:35px;
+        }
+        .stat-card { 
+            background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); 
+            color:white; padding:25px; border-radius:15px; text-align:center;
+            transition:transform 0.2s;
+        }
+        .stat-card:hover { transform:translateY(-5px); }
+        .stat-card h3 { font-size:2.5em; margin-bottom:8px; font-weight:700; }
+        .stat-card p { opacity:0.95; font-size:1.05em; }
+        
+        .section-header {
+            display:flex; justify-content:space-between; align-items:center;
+            margin-bottom:20px; flex-wrap:wrap; gap:15px;
+        }
+        .action-bar {
+            display:flex; gap:10px; flex-wrap:wrap;
+        }
+        .btn {
+            background:#667eea; color:white; border:none; 
+            padding:12px 28px; border-radius:25px; font-size:1em; 
+            cursor:pointer; transition:all 0.3s;
+            text-decoration:none; display:inline-block;
+        }
+        .btn:hover { background:#764ba2; transform:scale(1.05); }
+        .btn-secondary { background:#5a67d8; }
+        .btn-success { background:#48bb78; }
+        
+        .keyword-form {
+            margin:20px 0 30px; padding:20px; background:#f7fafc; 
+            border-radius:12px; border:2px dashed #cbd5e0;
+        }
+        .keyword-form form {
+            display:flex; gap:12px; flex-wrap:wrap; align-items:center;
+        }
+        .keyword-form input {
+            padding:10px 14px; border-radius:8px; border:2px solid #e2e8f0;
+            font-size:0.95em; transition:border 0.2s;
+        }
+        .keyword-form input:focus {
+            outline:none; border-color:#667eea;
+        }
+        .keyword-form input[name="keywords"] { min-width:350px; flex:1; }
+        
+        .tabs { 
+            display:flex; gap:10px; margin-bottom:25px; flex-wrap:wrap;
+        }
+        .tabs a { 
+            padding:10px 18px; border-radius:8px; text-decoration:none; 
+            background:#edf2f7; color:#2d3748; font-weight:500;
+            transition:all 0.2s;
+        }
+        .tabs a:hover { background:#e2e8f0; }
+        .tabs a.active { background:#667eea; color:white; }
+        
+        .jobs-list {
+            background:#f7fafc; padding:25px; border-radius:15px; 
+            max-height:700px; overflow-y:auto;
+        }
+        .job-card {
+            background:white; padding:20px; margin-bottom:15px; 
+            border-radius:12px; border-left:5px solid #667eea;
+            transition:all 0.2s;
+        }
+        .job-card:hover { 
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            transform:translateX(5px);
+        }
+        .job-card h3 { 
+            color:#2d3748; margin-bottom:8px; font-size:1.3em;
+        }
+        .job-card .company { 
+            color:#718096; font-size:0.95em; margin-bottom:10px;
+        }
+        .job-card .meta {
+            display:flex; gap:15px; align-items:center; flex-wrap:wrap;
+            margin-top:12px;
+        }
+        .job-card .source { 
+            display:inline-block; background:#667eea; color:white; 
+            padding:4px 12px; border-radius:20px; font-size:0.85em;
+        }
+        .job-card .date {
+            color:#a0aec0; font-size:0.85em;
+        }
+        .job-card .query-tag {
+            background:#edf2f7; color:#4a5568; padding:4px 10px;
+            border-radius:15px; font-size:0.8em;
+        }
+        .job-card a {
+            color:#667eea; text-decoration:none; font-weight:600;
+            transition:color 0.2s;
+        }
+        .job-card a:hover { color:#764ba2; }
+        
+        .flash-messages {
+            margin-top:25px; padding:18px; background:#c6f6d5; 
+            border-radius:10px; color:#22543d; border-left:4px solid #48bb78;
+        }
+        .flash-messages.error {
+            background:#fed7d7; color:#742a2a; border-left-color:#f56565;
+        }
+        
+        .empty-state {
+            text-align:center; padding:60px 20px; color:#a0aec0;
+        }
+        .empty-state svg {
+            width:120px; height:120px; margin-bottom:20px; opacity:0.3;
+        }
+        
+        /* Scrollbar personalizado */
+        .jobs-list::-webkit-scrollbar { width:8px; }
+        .jobs-list::-webkit-scrollbar-track { background:#edf2f7; border-radius:10px; }
+        .jobs-list::-webkit-scrollbar-thumb { background:#cbd5e0; border-radius:10px; }
+        .jobs-list::-webkit-scrollbar-thumb:hover { background:#a0aec0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 EMPLEO BOOT </h1>
+        <p class="subtitle">Sistema automatizado de búsqueda de ofertas laborales</p>
+        
+        <div class="section-header">
+            <h2>Estadísticas</h2>
+            <div class="action-bar">
+                <button class="btn" onclick="location.reload()">🔄 Actualizar</button>
+                <a href="/download-excel?set={{ active_set }}" class="btn btn-success">📥 Descargar Excel</a>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h3>{{ total_jobs }}</h3>
+                <p>Ofertas Totales</p>
+            </div>
+            
+        </div>
+        
+        <div class="keyword-form">
+            <form method="post" action="/keyword-sets/add">
+                <strong style="color:#4a5568;">➕ Nuevo conjunto:</strong>
+                <input name="set_name" placeholder="Nombre (ej: Python Dev)" required>
+                <input name="keywords" placeholder="Palabras clave separadas por comas" required>
+                <button class="btn" type="submit">Guardar conjunto</button>
+            </form>
+        </div>
+        
+        <div class="tabs">
+            {% for set_name in keyword_sets %}
+                <a href="/?set={{ set_name }}" class="{% if set_name == active_set %}active{% endif %}">
+                    {{ set_name }}
+                </a>
+            {% endfor %}
+        </div>
+        
+        <h2 style="margin-bottom:20px;">📋 Últimas Ofertas — {{ active_set }}</h2>
+        
+        {% if jobs %}
+        <div class="jobs-list">
+            {% for job in jobs %}
+            <div class="job-card">
+                <h3>{{ job.title }}</h3>
+                <p class="company">🏢 {{ job.company }}</p>
+                <div class="meta">
+                    <span class="source">{{ job.source }}</span>
+                    {% if job.query %}
+                    <span class="query-tag">🔍 {{ job.query }}</span>
+                    {% endif %}
+                    <span class="date">📅 {{ job.found_date[:10] }}</span>
+                </div>
+                <p style="margin-top:12px;">
+                    <a href="{{ job.link }}" target="_blank">Ver oferta completa →</a>
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p style="font-size:1.2em; margin-bottom:10px;">📭 No hay ofertas para este conjunto</p>
+            <p>Ejecuta una búsqueda para comenzar</p>
+        </div>
+        {% endif %}
+        
+        <form method="post" action="/run-scraping" id="scrapingForm" style="margin-top:25px;">
+            <button class="btn btn-secondary" type="submit">
+                🚀 Iniciar búsqueda de empleos
+            </button>
+        </form>
+        
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="flash-messages">
+              {% for msg in messages %}{{ msg }}<br>{% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.getElementById('scrapingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            Swal.fire({
+                title: '🔍 Buscando ofertas...',
+                html: 'Esto puede tomar varios minutos.<br>Por favor espera...',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+            
+            // Enviar formulario
+            this.submit();
+        });
+    </script>
+</body>
+</html>

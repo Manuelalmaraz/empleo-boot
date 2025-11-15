@@ -1,0 +1,16 @@
+{
+  "keyword_sets": {
+    "MANUEL ALMARAZ": [
+      "PYTHON",
+      "REDES",
+      "SEGURIDAD"
+    ],
+    "NESTOR SOSA": [
+      "TECNICO",
+      "REPARACION",
+      "ELECTRONICA"
+    ]
+  },
+  "active_set": "NESTOR SOSA",
+  "total_jobs_found": 0
+}
